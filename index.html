@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14263d">
+  <title>Tokyo After the Rain</title>
+  <link rel="icon" type="image/webp" href="assets/balloon.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <main>
+    <section class="crossing">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="assets/phone.webp">
+        <img class="plate" src="assets/hero.webp" alt="Two Tokyo taxis cross a sunlit intersection. A red balloon floats above the wet street." fetchpriority="high">
+      </picture>
+      <h1 class="copy">Tokyo <span>After the Rain</span></h1>
+      <img class="near" src="assets/leaves.webp" alt="">
+    </section>
+    <section class="alley">
+      <img class="plate" src="assets/alley.webp" alt="A commuter train passes above a shopping street lined with striped awnings.">
+      <h2 class="copy">Under the<br>awnings</h2>
+      <img class="near" src="assets/awning.webp" alt="">
+    </section>
+    <section class="rail">
+      <img class="plate" src="assets/rail.webp" alt="Light spills onto the wet road under the railway.">
+      <h2 class="copy">Beneath the railway</h2>
+      <img class="near" src="assets/pier.webp" alt="">
+    </section>
+    <section class="bridge">
+      <img class="plate" src="assets/bridge.webp" alt="Pedestrians walk along the bridge past a row of lamps.">
+      <h2 class="copy">Across the bridge</h2>
+      <img class="near" src="assets/leaves.webp" alt="">
+    </section>
+    <section class="river">
+      <img class="plate" src="assets/river.webp" alt="Tokyo Tower and the evening sky reflected in the river.">
+      <div class="copy">
+        <h2>By the water</h2>
+        <a href="#top">Return to the Crossing <span aria-hidden="true">↑</span></a>
+      </div>
+      <img class="near" src="assets/leaves.webp" alt="">
+    </section>
+    <div id="wipe" aria-hidden="true"></div>
+  </main>
+  <a class="brand" href="#top" hidden>Tokyo <span>After the Rain</span></a>
+  <template>
+    <div class="float" aria-hidden="true">
+      <div class="bob">
+        <img src="assets/balloon.webp" alt="">
+        <svg viewBox="0 0 40 100" preserveAspectRatio="none">
+          <path d="M20 0 C12 35 27 68 18 100" fill="none" stroke="#131d32" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <canvas width="180" height="180"></canvas>
+    </div>
+  </template>
+</body>
+</html>
