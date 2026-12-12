@@ -1,75 +1,235 @@
-* { box-sizing:border-box }
-:root { --ink:#11263b; --paper:#ffedc5; color:var(--ink); font-family:Arial,sans-serif }
-body { margin:0; background:var(--ink); height:860vh; height:860svh }
-main, section, .plate { position:absolute; inset:0; width:100%; height:100%; overflow:hidden }
-main { position:fixed }
-section { isolation:isolate; visibility:hidden }
-.crossing { visibility:visible }
-img { display:block; user-select:none; pointer-events:none }
-.plate { object-fit:cover; transform-origin:50% 56% }
-.copy { position:absolute; left:50%; top:20%; transform:translate(-50%,-50%); text-align:center; margin:0; width:max-content }
-h1,h2,.brand { font-family:Impact,Haettenschweiler,"Arial Narrow",sans-serif; text-transform:uppercase; font-weight:400; line-height:1 }
-h1 { font-size:min(14.5vw,25vh); letter-spacing:.04em; padding-left:.04em }
-h1 span,.brand span { display:flex; align-items:center; justify-content:center; font: bold .105em/1.2 Arial,sans-serif; letter-spacing:.33em; gap:1em; margin-top:.4em }
-h1 span::before,h1 span::after { content:""; height:.11em; width:1.55em; background:currentColor }
-.fallback h1,.fallback h2,.fallback .brand { font-family:Arial,sans-serif; font-weight:900; letter-spacing:-.04em }
-.fallback h1,.fallback h2 { transform:translate(-50%,-50%) scaleX(.72); -webkit-text-stroke:.035em }
-.fallback .river h2 { transform:scaleX(.72) }
-.fallback h1 span { -webkit-text-stroke:0; letter-spacing:.48em }
-h2 { font-size:min(6vw,10vh); margin:0; letter-spacing:.005em }
-.alley .copy { left:26%; top:39%; text-align:left; font-size:min(4.4vw,8vh) }
-.rail .copy { top:15%; color:var(--paper); font-size:min(4.8vw,8vh) }
-.bridge .copy { left:57% }
-.river .copy { top:18% }
-a { text-decoration:none; color:var(--paper); background:var(--ink) }
-a:focus-visible { outline:3px solid #ff5334; outline-offset:4px }
-.river a { display:inline-flex; gap:1.2em; align-items:center; font-size:clamp(13px,1vw,18px); font-weight:bold; padding:.8em 1.4em; margin-top:1.1em }
-.river a span { font-size:1.4em }
-a:hover { background:#912824 }
-.brand { position:fixed; top:3vh; left:2.5vw; padding:10px 15px; font-size:26px; letter-spacing:.025em; text-align:center }
-.brand span { font-size:8px; letter-spacing:.15em }
-.near { position:absolute; width:29vw; right:-5%; top:-6%; transform-origin:top right }
-.alley .near { width:60vw; right:-14%; top:-11% }
-.rail .near { height:146%; width:min(16vw,24vh); left:-9vw; top:-15%; transform-origin:left center }
-.bridge .near { width:19vw; right:-6% }
-.bridge .copy { left:54% }
-.river .near { transform-origin:top left; left:-6%; scale:-1 1; transform-origin:center }
-.float { position:absolute; width:var(--size); left:50%; top:60%; translate:-50% -50%; pointer-events:none }
-.bob { animation:drift 5s ease-in-out infinite alternate; transform-origin:50% 90% }
-.bob img { width:100% }
-.bob svg { position:absolute; width:40%; height:80%; top:98%; left:30% }
-canvas { position:absolute; width:108%; left:-4%; height:54%; top:var(--water); opacity:.92 }
-.bridge canvas { display:none }
-@keyframes drift { from { transform:translateY(-3%) rotate(-3deg) } to { transform:translateY(4%) rotate(3deg) } }
-#wipe { position:absolute; pointer-events:none; display:none; background:center/100% 100% url(assets/pier.webp); width:24vh; height:110%; top:-5%; left:0 }
-#wipe.girder,#wipe.stone { width:100%; height:19vh; top:0; background:#153647 url(assets/beam.webp) repeat-x center/auto 100% }
-#wipe.stone { height:14vh; filter:saturate(.6) brightness(1.25) }
-@media(min-aspect-ratio: 19/10) {
-  .plate { object-position:50% 33% }
-  .crossing .plate { object-position:50% 22% }
-  h1 { font-size:20vh }
-  .copy { top:16% }
+* { box-sizing: border-box }
+:root {
+  --ink: #10233a;
+  --paper: #ffedc5;
+  --red: #f23726;
+  color: var(--ink);
+  font-family: Arial, sans-serif;
 }
-@media(max-aspect-ratio: 4/5) {
-  h1 { font-size:27vw }
-  .crossing .copy { top:23% }
-  .near { width:48vw; top:-3%; right:-10% }
-  .alley .plate { object-position:37% center }
-  .alley .copy { top:20%; left:50%; font-size:11vw; background:var(--paper); padding:.22em .4em; text-align:center }
-  .alley .near { width:82vw; top:-4%; right:-18% }
-  .rail .copy { font-size:9vw; top:23% }
-  .rail .near { left:-14vw; transform-origin:right center }
-  #wipe { width:30vw }
-  .bridge .copy { left:50%; top:22% }
-  .bridge .near { width:46vw }
-  .river .plate { object-position:84% center }
-  .river .copy { top:21% }
-  h2 { font-size:11vw }
-  .brand { top:14px; left:14px; font-size:20px; padding:8px 11px }
-  .brand span { font-size:7px }
+body { margin: 0; background: var(--ink); height: 860vh; height: 860svh }
+main, section, .plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
-.still body { height:auto }
-.still main,.still section { position:relative; height:auto; visibility:visible }
-.still section { height:100svh }
-.still .bob,.capture .bob { animation:none }
-@media(prefers-reduced-motion:reduce) { .bob { animation:none } }
+main { position: fixed }
+section { isolation: isolate; visibility: hidden }
+.crossing { visibility: visible }
+img { display: block; user-select: none; pointer-events: none }
+.plate { object-fit: cover; transform-origin: 50% 56% }
+.sky { display: block; position: absolute; inset: 0; transform-origin: 50% 56% }
+.flight { position: absolute; pointer-events: none; transform-origin: 50% 56% }
+.alley .plate { transform-origin: 72% 54% }
+.rail .plate { transform-origin: 63% 65% }
+.bridge .plate { transform-origin: 42% 60% }
+.river .plate { transform-origin: 60% 65% }
+.copy {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  margin: 0;
+  width: max-content;
+}
+h1, h2, .brand { text-transform: uppercase; line-height: 1 }
+h1 { font-size: min(9.3vw, 15.6vh); top: 19% }
+.title { display: flex; align-items: center; gap: .033em }
+.title i { display: block; height: 1em; width: .87em; background: currentColor }
+.title .round {
+  position: relative;
+  background: none;
+  border: .211em solid;
+  border-radius: 48% / 43%;
+}
+.sun::after {
+  content: "";
+  position: absolute;
+  width: .30em;
+  height: .30em;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--red);
+}
+.title .tee {
+  width: .76em;
+  clip-path: polygon(0 0,100% 0,100% 21%,65% 21%,65% 100%,35% 100%,35% 21%,0 21%);
+}
+.title .kay {
+  width: .84em;
+  clip-path: polygon(0 0,27% 0,27% 40%,64% 0,97% 0,56% 45%,100% 100%,66% 100%,38% 62%,27% 74%,27% 100%,0 100%);
+}
+.title .why {
+  margin-left: -.02em;
+  width: .9em;
+  clip-path: polygon(0 0,29% 0,50% 37%,71% 0,100% 0,63% 60%,63% 100%,37% 100%,37% 60%);
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  font: bold clamp(14px, 1.15vw, 22px)/1.3 "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  letter-spacing: .24em;
+  padding-left: .24em;
+  margin-top: .75em;
+}
+.caption::before, .caption::after {
+  content: "";
+  width: 1.9em;
+  height: 2px;
+  background: currentColor;
+}
+h1 .caption { font: 800 .141em/1.1 Arial, sans-serif; letter-spacing: .32em; margin-top: 1em }
+h1 .caption::before, h1 .caption::after { width: 2.4em }
+h2 {
+  font: 900 min(4.5vw, 7.4vh)/.94 Arial, sans-serif;
+  letter-spacing: -.045em;
+  margin: 0;
+  -webkit-text-stroke: .027em;
+}
+.alley .copy { left: 21.5%; top: 40% }
+.alley h2 { font-size: min(3.65vw, 6.5vh) }
+.rail .copy { top: 17%; color: var(--paper) }
+.rail h2 { font-size: min(3.9vw, 6.8vh) }
+.rail .copy::before {
+  content: "";
+  position: absolute;
+  inset: -65% -22%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #061528e8 0%, #0615289c 65%, transparent);
+}
+.bridge .copy { left: 55% }
+.river .copy { top: 19% }
+a { text-decoration: none; color: var(--paper); background: var(--ink) }
+:focus-visible { outline: 3px solid var(--paper); box-shadow: 0 0 0 6px var(--ink); outline-offset: 0 }
+.river a {
+  display: inline-flex;
+  gap: 1.4em;
+  align-items: center;
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: bold;
+  padding: .8em 1.3em;
+  min-height: 44px;
+  margin-top: 1.45em;
+  border-radius: 3px;
+}
+.river a span { font-size: 1.35em }
+a:hover { background: #88271d }
+.brand {
+  position: fixed;
+  top: max(3vh,env(safe-area-inset-top));
+  left: 2.5vw;
+  padding: 10px 15px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-align: center;
+  border-radius: 2px;
+}
+.brand span { display: block; font-size: 8px; letter-spacing: .13em; margin-top: .4em }
+.near { position: absolute; width: 28vw; right: -5%; top: -6%; transform-origin: top right }
+.alley .near { width: 51vw; right: -12%; top: -12% }
+.rail .near { height: 146%; width: min(16vw,24vh); left: -9vw; top: -15%; transform-origin: left center }
+.bridge .near { width: 19vw; right: -6% }
+.river .near { left: -6%; scale: -1 1; transform-origin: center }
+.light { pointer-events: none; position: absolute; inset: auto 0 0; width: 100%; height: 32% }
+.float { position: absolute; left: 0; top: 0; pointer-events: none }
+.float button {
+  position: relative;
+  background: none;
+  display: block;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 97%;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.float img { width: 100%; transform-origin: bottom center; transition: scale .35s ease }
+@media (hover: hover) {
+  .float button:hover img { scale: 1.065 }
+}
+.float button:active img { scale: .96 }
+.float svg { position: absolute; width: 40%; height: 82%; top: 98%; left: 30%; pointer-events: none }
+.reflection { position: absolute; width: 115%; left: -7.5%; height: 57%; top: 0 }
+#wipe {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  background: center/100% 100% url(assets/pier.webp);
+  width: min(23vh, 30vw);
+  height: 110%;
+  top: -5%;
+  left: 0;
+}
+#wipe.girder, #wipe.stone {
+  width: 100%;
+  height: 19vh;
+  top: 0;
+  background: #153647 url(assets/beam.webp) repeat-x center/auto 100%;
+}
+#wipe.stone { height: 14vh; filter: saturate(.6) brightness(1.25) }
+@media (min-aspect-ratio: 19/10) {
+  .plate { object-position: 50% 28% }
+  .crossing .plate { object-position: 50% 11% }
+  h1 { font-size: 14vh; top: 17% }
+  .alley .copy { top: 33% }
+  .river .plate { object-position: 50% 10% }
+}
+@media (max-aspect-ratio: 13/10) {
+  .alley .plate { object-position: 34% center }
+  .alley .copy { left: 19% }
+  .rail .near { left: -12vw }
+  .bridge .plate { object-position: 40% center }
+  .bridge .copy { left: 51% }
+  .river .plate { object-position: 87% center }
+  .river .near { width: 31vw }
+}
+@media (max-aspect-ratio: 4/5) {
+  h1 { font-size: min(18.4vw, 13vh); top: 22% }
+  .near { width: min(46vw, 23vh); top: -4%; right: -11% }
+  .alley .plate { object-position: 35% center }
+  .alley .copy { top: 28%; left: 28% }
+  .alley h2 { font-size: 6.8vw }
+  .alley .near { width: 72vw; top: -4%; right: -20% }
+  .rail .copy { top: 22% }
+  .rail h2, .bridge h2 { width: 11em; font-size: 8.3vw; text-wrap: balance }
+  .rail .near { left: -16vw }
+  .bridge .copy { left: 50%; top: 22% }
+  .bridge .near { width: min(44vw, 22vh) }
+  .river .copy { top: 21% }
+  .river .near { width: min(48vw, 23vh) }
+  h2 { font-size: 10.1vw }
+  .caption { font-size: 13px }
+  .brand { top: max(14px,env(safe-area-inset-top)); left: 14px; font-size: 20px; padding: 8px 11px }
+  .brand span { font-size: 7px }
+}
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5) {
+  .crossing .plate { object-position: 50% 30% }
+  h1 { font-size: 15vw; top: 18% }
+  .alley h2 { font-size: 6vw }
+  .alley .copy { left: 25% }
+  .river .copy { top: 23% }
+  .river h2 { font-size: 8vw }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .brand { font-size: 17px; padding: 8px }
+  .brand span { font-size: 6px }
+  .caption { margin-top: .4em; font-size: 12px }
+  .river .caption { display: none }
+  .river a { margin-top: .5em; padding: .35em .8em }
+  .river .copy { top: 20% }
+}
+.still body { height: auto }
+.still main, .still section { position: relative; height: auto; visibility: visible }
+.still section { height: 100svh }
+.still .light, .still #wipe { display: none }
+.still .float img { transition: none }
